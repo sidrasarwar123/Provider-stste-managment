@@ -1,0 +1,66 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:provider_state_managment/provider/count_provider.dart';
+import 'package:provider_state_managment/provider/example_one_provider.dart';
+import 'package:provider_state_managment/provider/favourite_provider.dart';
+import 'package:provider_state_managment/provider/theme_changer.dart';
+
+import 'package:provider_state_managment/screen/dark_theme.dart';
+import 'package:provider_state_managment/screen/value_notify_listen.dart';
+
+
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  // This widget is the root of your application.
+  @override
+  Widget build(BuildContext context) {
+
+    return MultiProvider(
+      providers: [
+         ChangeNotifierProvider(create: (_)=>CountProvider()),
+        ChangeNotifierProvider(create: (_)=>ExampleOneProvider()),
+        ChangeNotifierProvider(create: (_)=>FavouriteProvider())  ,
+        ChangeNotifierProvider(create: (_)=>ThemeChanger())  ,
+      ],
+    
+      child: Builder(builder: (BuildContext context){
+        final themeChanger = Provider.of<ThemeChanger>(context);
+        return MaterialApp(debugShowCheckedModeBanner: false,
+      title: 'Flutter Demo',
+      themeMode: themeChanger.themeMode,
+      theme: ThemeData(
+        brightness: Brightness.light,
+      primaryColor: Colors.red,
+       appBarTheme: AppBarTheme(
+          backgroundColor: Colors.teal,
+        ),
+      ),
+      darkTheme: ThemeData(
+        brightness: Brightness.dark,
+        primarySwatch: Colors.purple,
+        primaryColor: Colors.purple,
+        iconTheme: IconThemeData(color: Colors.pink,),
+        appBarTheme: AppBarTheme(
+          backgroundColor: Colors.pink,
+        )
+        
+      ),
+   
+      home: ValueNotifyListen(),
+        );
+      }
+      ),
+    );
+  }
+  }
+
+
+    
+   
+
