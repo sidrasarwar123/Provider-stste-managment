@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:provider_state_managment/provider/auth_provider.dart';
 import 'package:provider_state_managment/provider/count_provider.dart';
 import 'package:provider_state_managment/provider/example_one_provider.dart';
 import 'package:provider_state_managment/provider/favourite_provider.dart';
 import 'package:provider_state_managment/provider/theme_changer.dart';
 
 import 'package:provider_state_managment/screen/dark_theme.dart';
+import 'package:provider_state_managment/screen/login_screen.dart';
 import 'package:provider_state_managment/screen/value_notify_listen.dart';
 
 
@@ -27,6 +29,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_)=>ExampleOneProvider()),
         ChangeNotifierProvider(create: (_)=>FavouriteProvider())  ,
         ChangeNotifierProvider(create: (_)=>ThemeChanger())  ,
+          ChangeNotifierProvider(create: (_)=>AuthProvider())  
       ],
     
       child: Builder(builder: (BuildContext context){
@@ -52,7 +55,7 @@ class MyApp extends StatelessWidget {
         
       ),
    
-      home: ValueNotifyListen(),
+      home: LoginScreen(),
         );
       }
       ),
